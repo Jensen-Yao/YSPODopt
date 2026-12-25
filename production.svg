@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 328" role="img" aria-labelledby="title desc">
+<title id="title">YSPODopt · Mathematical optimization</title>
+<desc id="desc">Integer production model. The maximum of 5x + 4y is 47 at (3, 8).</desc>
+<defs>
+ <pattern id="lattice" width="26" height="26" x="664" y="278" patternUnits="userSpaceOnUse"><circle r="2.3" cx="13" cy="13" transform="translate(0 0)" fill="#bad0f5"/></pattern>
+</defs>
+<rect width="1080" height="328" fill="#edf5ff"/>
+<g transform="translate(54 86) scale(1.55)">
+ <path d="M1 2 20 13v12L1 14Z" fill="#488bfc"/>
+ <path d="M39 2 20 13v12l19-11Z" fill="#194de1"/>
+ <path d="m1 18 19 11v14L1 32Z" fill="#1235a1"/>
+ <path d="M39 18 20 29v14l19-11Z" fill="#2463fc"/>
+</g>
+<g font-family="Segoe UI,Helvetica,Arial,sans-serif" fill="#0e2550">
+ <text x="132" y="149" font-size="74" font-weight="700" letter-spacing="-3.2">YSPODopt</text>
+ <text x="54" y="207" font-size="32" font-weight="500">Mathematical optimization</text>
+</g>
+<rect x="596" y="25" width="450" height="272" fill="url(#lattice)" transform="translate(-13 -13)"/>
+<path d="M664 278V70H742L846 278Z" fill="#c9dfff" stroke="#194de1" stroke-width="2.6"/>
+<path d="M664 22V278H1000" fill="none" stroke="#6583ad" stroke-width="1.8"/>
+<path d="M704 22 908.8 278" stroke="#2463fc" stroke-width="2" stroke-dasharray="7 6"/>
+<g fill="#194de1"><circle cx="664" cy="278" r="3.7"/><circle cx="690" cy="278" r="3.7"/><circle cx="716" cy="278" r="3.7"/><circle cx="742" cy="278" r="3.7"/><circle cx="768" cy="278" r="3.7"/><circle cx="794" cy="278" r="3.7"/><circle cx="820" cy="278" r="3.7"/><circle cx="846" cy="278" r="3.7"/><circle cx="664" cy="252" r="3.7"/><circle cx="690" cy="252" r="3.7"/><circle cx="716" cy="252" r="3.7"/><circle cx="742" cy="252" r="3.7"/><circle cx="768" cy="252" r="3.7"/><circle cx="794" cy="252" r="3.7"/><circle cx="820" cy="252" r="3.7"/><circle cx="664" cy="226" r="3.7"/><circle cx="690" cy="226" r="3.7"/><circle cx="716" cy="226" r="3.7"/><circle cx="742" cy="226" r="3.7"/><circle cx="768" cy="226" r="3.7"/><circle cx="794" cy="226" r="3.7"/><circle cx="820" cy="226" r="3.7"/><circle cx="664" cy="200" r="3.7"/><circle cx="690" cy="200" r="3.7"/><circle cx="716" cy="200" r="3.7"/><circle cx="742" cy="200" r="3.7"/><circle cx="768" cy="200" r="3.7"/><circle cx="794" cy="200" r="3.7"/><circle cx="664" cy="174" r="3.7"/><circle cx="690" cy="174" r="3.7"/><circle cx="716" cy="174" r="3.7"/><circle cx="742" cy="174" r="3.7"/><circle cx="768" cy="174" r="3.7"/><circle cx="794" cy="174" r="3.7"/><circle cx="664" cy="148" r="3.7"/><circle cx="690" cy="148" r="3.7"/><circle cx="716" cy="148" r="3.7"/><circle cx="742" cy="148" r="3.7"/><circle cx="768" cy="148" r="3.7"/><circle cx="664" cy="122" r="3.7"/><circle cx="690" cy="122" r="3.7"/><circle cx="716" cy="122" r="3.7"/><circle cx="742" cy="122" r="3.7"/><circle cx="768" cy="122" r="3.7"/><circle cx="664" cy="96" r="3.7"/><circle cx="690" cy="96" r="3.7"/><circle cx="716" cy="96" r="3.7"/><circle cx="742" cy="96" r="3.7"/><circle cx="664" cy="70" r="3.7"/><circle cx="690" cy="70" r="3.7"/><circle cx="716" cy="70" r="3.7"/><circle cx="742" cy="70" r="3.7"/></g>
+<circle cx="742" cy="70" r="10" stroke="#fff" stroke-width="4" fill="#1235a1"/>
+<path d="M752 70H808" stroke="#1235a1" stroke-width="2"/>
+<g font-family="Consolas,monospace" font-size="23" fill="#1235a1">
+ <text x="824" y="77" font-weight="700">(3, 8)</text>
+ <text x="824" y="113">5x + 4y = 47</text>
+ <text x="1012" y="285">x</text><text x="635" y="36">y</text>
+</g></svg>

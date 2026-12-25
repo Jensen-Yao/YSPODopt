@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YSPODopt · 数学优化求解器</title>
+<meta name="description" content="下载 YSPODopt 0.4.4 用户版。在 Windows 与 Linux 上通过命令行、YSP 或 Python 建模并求解生产计划、资源分配与混合整数规划问题。">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="#top"><img src="mark.svg" width="31" height="34" alt="">YSPODopt</a>
+<a href="#download" data-en="Download">下载</a>
+<a href="#start" data-en="Quick start">快速开始</a>
+<a href="#models" data-en="Models">模型支持</a>
+<button id="language" lang="en">English</button>
+<a href="https://github.com/Jensen-Yao/YSPODopt" aria-label="GitHub">GitHub ↗</a>
+</nav></header>
+<main>
+<div class="hero"><div class="wrap split">
+<div class="intro">
+<a class="release" href="https://github.com/Jensen-Yao/YSPODopt/releases/tag/v0.4.4"><b>v0.4.4</b><span data-en="User edition">用户版</span> ↗</a>
+<h1>YSPODopt</h1>
+<strong data-en="Mathematical optimization solver">数学优化求解器</strong>
+<p data-en="Plan production, allocate resources and schedule shifts. Solve YSP, LP and MPS files locally, or build models in Python and Java.">从生产计划到资源分配与排班，在本机直接求解 YSP、LP 和 MPS 文件，也可以用 Python 和 Java 构建模型。</p>
+<div class="actions"><a class="primary" href="#download"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span data-en="Download">下载用户版</span></a><a href="#start" data-en="Run an example">运行示例</a></div>
+</div>
+<figure>
+<svg viewBox="0 15 560 350" id="plot" role="img" aria-labelledby="figlabel"></svg>
+<figcaption id="figlabel"><label for="hours" data-en="Hours">可用工时</label><output for="hours" id="count">14</output>
+<input type="range" id="hours" min="6" max="22" value="14">
+<button id="reset" data-en="Reset">重置</button></figcaption>
+<p data-en="Production planning demo. Each bar shows profit for one feasible integer pair. Orange marks the best plan, found by enumeration in this page.">生产计划演示。每根柱子的高度表示一个可行整数方案的收益，橙色为网页枚举得到的最优方案。</p>
+</figure>
+</div></div>
+<section class="wrap" id="download">
+<div class="sectionHead"><h2 data-en="Download YSPODopt">下载 YSPODopt</h2><a href="https://github.com/Jensen-Yao/YSPODopt/releases/download/v0.4.4/SHA256SUMS" data-en="SHA-256 checksums ↓">SHA-256 校验清单 ↓</a></div>
+<p data-en="Each standard archive includes the command-line solver, 28 editable models, two manuals and an optional Python wheel. The CLI runs without Python.">每个标准包都包含命令行求解器、28 个可编辑模型、两份手册和可选 Python 扩展。单独使用命令行无需安装 Python。</p>
+<div class="platforms">
+<a href="https://github.com/Jensen-Yao/YSPODopt/releases/download/v0.4.4/YSPODopt-0.4.4-user-windows-x64.zip">
+<b>Windows x64</b><span>ZIP · 7.43 MiB ↓</span><small data-en="Requires Visual C++ 2015–2022 x64 runtime">需 Visual C++ 2015–2022 x64 运行库</small><small data-en="Optional wheel for CPython 3.14 x64">可选扩展适用于 CPython 3.14 x64</small></a>
+<a href="https://github.com/Jensen-Yao/YSPODopt/releases/download/v0.4.4/YSPODopt-0.4.4-user-linux-x86_64.tar.gz">
+<b>Linux x86-64</b><span>tar.gz · 9.35 MiB ↓</span><small data-en="Tested on Ubuntu 24.04 with C/C++ runtime, zlib and libblas.so.3">已在 Ubuntu 24.04 验证，需 C/C++ 运行库、zlib 和 libblas.so.3</small><small data-en="Optional wheel for CPython 3.12 x86-64">可选扩展适用于 CPython 3.12 x86-64</small></a>
+</div>
+<p><b>Java 17+　</b><a href="https://github.com/Jensen-Yao/YSPODopt/releases/download/v0.4.4/YSPODopt-Java-0.4.4-windows-x64.zip">Windows x64 ↓</a>　·　<a href="https://github.com/Jensen-Yao/YSPODopt/releases/download/v0.4.4/YSPODopt-Java-0.4.4-linux-x86_64.tar.gz">Linux x86-64 ↓</a>　·　<a href="https://github.com/Jensen-Yao/YSPODopt/blob/main/Java.md" data-en="Java guide">Java 指南</a>　·　<a href="https://github.com/Jensen-Yao/YSPODopt/blob/main/RESEARCH.zh-CN.md" data-en="Research API">研究接口</a></p>
+<details><summary data-en="How to verify the download">如何校验下载文件</summary>
+<p data-en="Save SHA256SUMS next to the archive. Run the matching command in that folder. Compare the Windows hash with the matching line in SHA256SUMS, ignoring case. On Linux, check that the downloaded archive passes.">将 SHA256SUMS 与压缩包放在同一目录，进入目录后按平台执行下方命令。Windows 请对照清单核对对应哈希值，忽略大小写。Linux 请确认下载的压缩包校验通过。</p>
+<pre>PowerShell
+Get-FileHash .\YSPODopt-0.4.4-user-windows-x64.zip -Algorithm SHA256
+
+Linux
+sha256sum --ignore-missing -c SHA256SUMS</pre></details>
+</section>
+<div class="tutorial"><section id="start" class="wrap">
+<h2 data-en="Solve a production plan">求解一个生产计划</h2>
+<p data-en="Extract the entire archive. Open a terminal in the folder containing README.txt. The example uses 14 hours to maximize profit 5x + 4y under 2x + y ≤ 14, where x and y are nonnegative integers capped at 10 and 8.">完整解压后，在 README.txt 所在目录打开终端。示例用 14 个工时最大化收益 5x + 4y。两种产品的产量 x 和 y 是非负整数，上限分别为 10 和 8，工时约束为 2x + y ≤ 14。</p>
+<div class="switch"><button aria-pressed="true" id="win">Windows</button><button aria-pressed="false" id="linux">Linux</button></div>
+<div class="terminal"><div><b id="shell">PowerShell</b><button data-copy="command" data-en="Copy">复制</button></div>
+<pre id="command">.\bin\yspodopt.exe --version
+.\bin\yspodopt.exe examples/production.ysp --threads 1 --json</pre></div>
+<p data-en="Expect OPTIMAL with objective 47 at x = 3, y = 8. On time-limited runs, check status, feasible, bound and quality before treating a solution as optimal. Only run trusted model files.">预期状态为 OPTIMAL，目标值 47，产量 x = 3、y = 8。限时求解时请核对 status、feasible、bound 和 quality，可行解未必已证明最优。请只运行可信模型。</p>
+<details><summary data-en="View the YSP model">查看 YSP 模型</summary>
+<div class="terminal"><div><b>examples/production.ysp</b><button data-copy="model" data-en="Copy">复制</button></div>
+<pre id="model">model production
+option threads = 1
+option time_limit = 30
+var x type=integer ub=10
+var y type=integer ub=8
+maximize: 5*x + 4*y
+constraint hours: 2*x + y &lt;= 14
+solve
+display status, objective, values
+end</pre></div></details>
+<details><summary data-en="Install and run the Python extension">安装和使用 Python 扩展</summary>
+<p data-en="Select your OS above. Install the bundled wheel in a virtual environment. NumPy is required. Prepare it in advance if working offline. Run the Python example with the same environment.">先在上方选择系统。使用虚拟环境安装随包 wheel，离线时请提前准备 NumPy。用同一个虚拟环境运行 Python 示例。</p>
+<div class="terminal"><div><b id="pyshell">PowerShell</b><button data-copy="install" data-en="Copy">复制</button></div>
+<pre id="install"></pre></div>
+<div class="terminal"><div><b>Python</b><button data-copy="example" data-en="Copy">复制</button></div>
+<pre id="example">from yspodoptpy import YSPODModel, VarType, Status
+
+m = YSPODModel("production")
+x = m.add_var("x", ub=10, type=VarType.INTEGER)
+y = m.add_var("y", ub=8, type=VarType.INTEGER)
+m.add_constraint(2*x + y &lt;= 14, "hours")
+m.set_option("threads", 1)
+r = m.maximize(5*x + 4*y)
+if r.status == Status.OPTIMAL and r.feasible:
+    print(r.objective, r.values, r.quality)</pre></div></details>
+</section></div>
+<section id="models" class="wrap">
+<h2 data-en="Model support">模型支持</h2>
+<dl>
+<dt>LP / MILP</dt><dd data-en="Linear and mixed-integer models for logistics, scheduling and inventory. YSP includes indexed sets, indicators, SOS and piecewise linear functions.">线性规划与混合整数线性规划，适用于物流、排班与库存管理。YSP 可表达索引集合、指示约束、SOS 和分段线性函数。</dd>
+<dt>QP / MIQP <br>QCP / MIQCP</dt><dd data-en="Quadratic objectives and constraints with continuous or integer variables. See lots_miqp.ysp and disk_miqcp.ysp for examples.">连续或含整数变量的二次目标与二次约束。随包示例包括 lots_miqp.ysp 和 disk_miqcp.ysp。</dd>
+<dt>NLP / MINLP</dt><dd data-en="Engineering preview for supported algebraic expressions, including selected bounded nonconvex models. See the manual for domain and bound requirements. External callbacks are separate from algebraic models.">非线性功能处于工程预览阶段，支持内置代数表达式与部分有界非凸模型。请按手册检查定义域与变量界，代数表达式不执行外部回调。</dd>
+<dt>Black-box</dt><dd data-en="Python offers pattern and Bayesian search for bounded continuous and mixed-integer inputs. Results are sampled candidates without a global optimality certificate.">Python 黑盒优化支持有界连续及混合整数输入，可用模式搜索或贝叶斯优化。返回已评估的可行候选，不提供全局最优证明。</dd>
+</dl>
+<p data-en="For full details, see YSPODopt.md and YSP-language.md inside the archive.">详细用法请查阅包内用户手册 YSPODopt.md 和语言规范 YSP-language.md。</p>
+<a href="https://github.com/Jensen-Yao/YSPODopt/blob/main/YSPODopt.md" data-en="User manual ↗">用户手册 ↗</a>　<a href="https://github.com/Jensen-Yao/YSPODopt/blob/main/YSP-language.md" data-en="YSP reference ↗">YSP 语言规范 ↗</a>
+</section>
+</main>
+<footer><div class="wrap"><span data-en="YSPODopt is distributed under the MIT license. License terms and third-party notices are included in the archives.">YSPODopt 采用 MIT 许可发布，许可与第三方组件声明随包附带。</span><a href="#top" data-en="Top ↑">回到顶部 ↑</a></div></footer>
+</body></html>
