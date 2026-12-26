@@ -1,24 +1,24 @@
 # YSPODopt Java 0.4.4 · JNI
 
-使用 64 位 JDK 17 或更新版本。已在 Windows x64 Temurin 17 和 Ubuntu 24.04 x86-64 OpenJDK 21 验证。Windows 需要 Visual C++ 2015–2022 x64 运行库。Linux 需兼容的 glibc、libstdc++、zlib、libblas.so.3。保留 bin 下配套的动态库。无需 Python 或外部求解器。
+使用 64 位 JDK 17 或更新版本。已在 Windows x64 Temurin 17 和 Ubuntu 24.04 x86-64 OpenJDK 21 验证。Windows 需要 Visual C++ 2015–2022 x64 运行库。Linux 需兼容的 glibc、libstdc++、zlib、libblas.so.3。Java 接口已直接内置于各平台标准用户包内（Windows 动态库位于 `bin/`，Linux 动态库位于 `lib/`，JAR 位于 `java/`），请保持解压后的完整目录结构。无需 Python 或外部求解器。
 
 ## 运行
 
-解压后在包根目录执行。无参数示例应输出 OPTIMAL、47.0、x=3 和 y=8。可追加一个 .ysp、.mps 或 .lp 路径。
+解压总用户包后在包根目录执行。无参数示例应输出 OPTIMAL、47.0、x=3 和 y=8。可追加一个 .ysp、.mps 或 .lp 路径。
 
 Windows PowerShell
 
-    java "-Djava.library.path=bin" -cp "yspodopt.jar;demo.jar" Demo
-    java "-Djava.library.path=bin" -cp "yspodopt.jar;demo.jar" Demo examples/production.ysp
+    java "-Djava.library.path=bin" -cp "java\yspodopt.jar;java\demo.jar" Demo
+    java "-Djava.library.path=bin" -cp "java\yspodopt.jar;java\demo.jar" Demo examples/production.ysp
 
 Linux
 
-    java -Djava.library.path=bin -cp yspodopt.jar:demo.jar Demo
-    java -Djava.library.path=bin -cp yspodopt.jar:demo.jar Demo examples/production.ysp
+    java -Djava.library.path=lib -cp java/yspodopt.jar:java/demo.jar Demo
+    java -Djava.library.path=lib -cp java/yspodopt.jar:java/demo.jar Demo examples/production.ysp
 
 ## 接入应用
 
-将 yspodopt.jar 加入 classpath，将 -Djava.library.path 指向解压后 bin 的绝对路径。demo.jar 只供试跑。查看完整公开方法可用 javap -public -cp yspodopt.jar com.yspodopt.YSPODModel。
+将 `java/yspodopt.jar` 加入 classpath，并将 `-Djava.library.path` 指向解压后的本地库绝对路径（Windows 为 `bin`，Linux 为 `lib`）。`java/demo.jar` 只供试跑。查看完整公开方法可用 `javap -public -cp java/yspodopt.jar com.yspodopt.YSPODModel`。
 
 ```java
 import com.yspodopt.YSPODModel;

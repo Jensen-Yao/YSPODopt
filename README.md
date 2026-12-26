@@ -8,18 +8,18 @@
   <a href="#english">English</a>
 </p>
 
-**YSPODopt** 是本地运行的数学优化求解器。用 YSP 描述生产、排班和资源分配问题，或直接读取 LP、MPS 模型。命令行可以输出 JSON，Python 接口支持建模、求解和验解。
+**YSPODopt** 是本地运行的数学优化求解器。用 YSP 描述生产、排班和资源分配问题，或直接读取 LP、MPS 模型。命令行可以输出 JSON，Python 与 Java 17+ 接口支持建模、求解和验解。
 
 ## 下载用户版
 
-以下两个标准包都含独立命令行、可选 Python 扩展、两本中文手册和 28 个示例模型。**只用命令行时无需安装 Python。**
+以下两个统一多语言用户包都包含**独立命令行、可选 Python 扩展、Java 17+ JNI 接口（`java/yspodopt.jar`）**、中文手册和 28 个示例模型。**只用命令行时无需安装 Python 或 JDK；只用 Java 时无需安装 Python。**
 
-| 平台 | 用户包 | 系统环境 | 可选 Python 接口 |
+| 平台 | 统一用户包（CLI + Python + Java） | 系统环境 | 可选多语言接口 |
 | --- | --- | --- | --- |
-| Windows x64 | [下载 ZIP · 7.43 MiB][win] | [VC++ x64 运行库][vc] | CPython 3.14 x64 |
-| Linux x86-64 | [下载 tar.gz · 9.35 MiB][linux] | Ubuntu 24.04 已验证，需系统 C/C++ 运行库、zlib 和 libblas.so.3 | CPython 3.12 x86-64 |
+| Windows x64 | [下载 ZIP · 7.46 MiB][win] | [VC++ x64 运行库][vc] | CPython 3.14 x64 · Java 17+ JNI (`bin/`) |
+| Linux x86-64 | [下载 tar.gz · 9.38 MiB][linux] | Ubuntu 24.04 已验证，需系统 C/C++ 运行库、zlib 和 libblas.so.3 | CPython 3.12 x86-64 · Java 17+ JNI (`lib/`) |
 
-**Java 17+ 单独下载**　[Windows x64](https://github.com/Jensen-Yao/YSPODopt/releases/download/v0.4.4/YSPODopt-Java-0.4.4-windows-x64.zip) · [Linux x86-64](https://github.com/Jensen-Yao/YSPODopt/releases/download/v0.4.4/YSPODopt-Java-0.4.4-linux-x86_64.tar.gz) · [Java 示例与部署](Java.md)
+**快速文档入口**　[Java 17+ 示例与部署](Java.md) · [Python 研究接口](RESEARCH.zh-CN.md) · [用户手册](YSPODopt.md) · [YSP 语言规范](YSP-language.md)
 
 0.4.4 全面升级通用大规模 MIP/LP 内核，新增并发根 LP（Simplex 与 IPX/HiPO 竞速）、并行强分支与动态工作窃取、Fortet 隐含二元与实系数流覆盖割、6+2 多路并发 MIP 组合及动态核心回收。Linux 用户包内置 HiPO（搭配 OpenBLAS 时建议设 `OPENBLAS_NUM_THREADS=1`），Windows 使用单纯形法和 IPX。可选的 [Python 研究接口](RESEARCH.zh-CN.md) 支持分别验证候选点和目标界。时间限制为软限制，限时可行解仍需检查最优性状态。
 
@@ -156,7 +156,7 @@ print(r.status, r.best)
 
 YSPODopt solves mathematical optimization models locally. Download the [Windows x64 ZIP][win] or [Linux x86-64 archive][linux], verify the [SHA-256 checksums][sha] and extract the full package. Run the production example above from the extracted directory. Expect `OPTIMAL`, objective 47, x = 3 and y = 8.
 
-On Linux, install the system BLAS runtime (`libblas.so.3`) and zlib. The standalone CLI reads YSP, LP and MPS files. Optional Python wheels target CPython 3.14 on Windows and 3.12 on Linux. Algebraic nonlinear optimization is a preview with a limited set of built-in functions. Python also provides bounded derivative-free and Bayesian search through `yspodoptpy.blackbox.optimize`. Sampled points carry no global optimality guarantee. The manuals are in Chinese.
+On Linux, install the system BLAS runtime (`libblas.so.3`) and zlib. Each unified archive includes the standalone CLI (YSP, LP and MPS), optional Python wheels (CPython 3.14 on Windows, 3.12 on Linux), and the Java 17+ JNI interface (`java/yspodopt.jar` with native libraries in `bin/` on Windows and `lib/` on Linux; see [Java.md](Java.md)). Algebraic nonlinear optimization is a preview with a limited set of built-in functions. Python also provides bounded derivative-free and Bayesian search through `yspodoptpy.blackbox.optimize`. Sampled points carry no global optimality guarantee. The manuals are in Chinese.
 
 ## 许可与反馈
 
